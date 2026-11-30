@@ -1,0 +1,16 @@
+name: Backend tests
+on:
+  pull_request:
+  push:
+    branches: ['feature/backend-zayed']
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - run: python -m pytest backend/tests -q
+      - run: python -m backend.export_openapi
